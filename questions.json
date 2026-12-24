@@ -1,0 +1,1658 @@
+[
+  {
+    "chapter": 1,
+    "question": "A tester finds that a login page accepts any password. A developer then traces this to a missing comparison in the code. What is the missing comparison?",
+    "options": [
+      "A failure",
+      "A defect",
+      "An error",
+      "A root cause analysis"
+    ],
+    "answer": 1,
+    "explanation": "The missing comparison in the code is a defect (fault/bug). Accepting any password is the failure it causes, and the human mistake that introduced it is the error.",
+    "reference": {
+      "section": "1.2.3",
+      "title": "Errors, defects, failures and root causes",
+      "telegraph_url": "https://telegra.ph/CTFL-123--Errors-defects-failures-and-root-causes-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 1,
+    "question": "Which activity is debugging rather than testing?",
+    "options": [
+      "Running a test case and recording that it failed",
+      "Reviewing a requirements document for ambiguities",
+      "Locating the cause of a failure in the code and fixing it",
+      "Designing test cases from a user story"
+    ],
+    "answer": 2,
+    "explanation": "Testing can reveal failures (dynamic) or find defects directly (static). Finding, analysing and removing the cause is debugging, usually done by developers.",
+    "reference": {
+      "section": "1.1.2",
+      "title": "Testing and debugging",
+      "telegraph_url": "https://telegra.ph/CTFL-112--Testing-and-debugging-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 1,
+    "question": "Which statement best reflects the principle 'testing shows the presence, not the absence of defects'?",
+    "options": [
+      "If all tests pass, the software has no defects",
+      "Testing reduces the probability of undiscovered defects but cannot prove there are none",
+      "Exhaustive testing proves correctness",
+      "Testing should stop as soon as the first defect is found"
+    ],
+    "answer": 1,
+    "explanation": "Testing can show that defects are present, but it cannot prove that there are none left. It lowers the chance that defects remain undiscovered.",
+    "reference": {
+      "section": "1.3",
+      "title": "Testing principles",
+      "telegraph_url": "https://telegra.ph/CTFL-13--Testing-principles-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 1,
+    "question": "A team runs the same regression suite every sprint and it has found no new defects for months, although users keep reporting problems. Which principle is most relevant?",
+    "options": [
+      "Defects cluster together",
+      "Early testing saves time and money",
+      "Tests wear out",
+      "Absence-of-defects fallacy"
+    ],
+    "answer": 2,
+    "explanation": "'Tests wear out' (formerly the pesticide paradox): repeating the same tests finds fewer new defects over time, so tests and test data need to be reviewed and updated.",
+    "reference": {
+      "section": "1.3",
+      "title": "Testing principles",
+      "telegraph_url": "https://telegra.ph/CTFL-13--Testing-principles-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 1,
+    "question": "A product passes every test against its specification, but customers reject it because it doesn't meet their needs. Which principle does this illustrate?",
+    "options": [
+      "Absence-of-defects fallacy",
+      "Testing is context dependent",
+      "Exhaustive testing is impossible",
+      "Defects cluster together"
+    ],
+    "answer": 0,
+    "explanation": "The absence-of-defects fallacy: finding and fixing defects doesn't guarantee success if the system doesn't meet users' needs. Validation matters, not just verification.",
+    "reference": {
+      "section": "1.3",
+      "title": "Testing principles",
+      "telegraph_url": "https://telegra.ph/CTFL-13--Testing-principles-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 1,
+    "question": "In which test activity are test conditions identified and prioritised by asking 'what to test'?",
+    "options": [
+      "Test planning",
+      "Test analysis",
+      "Test design",
+      "Test implementation"
+    ],
+    "answer": 1,
+    "explanation": "Test analysis answers 'what to test' by analysing the test basis and defining test conditions. Test design answers 'how to test' by turning conditions into test cases.",
+    "reference": {
+      "section": "1.4.1",
+      "title": "Test activities and tasks",
+      "telegraph_url": "https://telegra.ph/CTFL-141--Test-activities-and-tasks-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 1,
+    "question": "Which of these is a typical testware produced during test implementation?",
+    "options": [
+      "Test plan",
+      "Test conditions",
+      "Test procedures and test data",
+      "Test completion report"
+    ],
+    "answer": 2,
+    "explanation": "Test implementation creates or acquires what's needed to run tests: test procedures, test scripts, test suites, test data and the test environment.",
+    "reference": {
+      "section": "1.4.3",
+      "title": "Testware",
+      "telegraph_url": "https://telegra.ph/CTFL-143--Testware-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 1,
+    "question": "What is the main benefit of having testers who are independent from the developers?",
+    "options": [
+      "Testers can recognise different kinds of failures because they have different backgrounds and biases than the author",
+      "Independent testers never need to talk to developers",
+      "Independence removes the need for developer testing",
+      "Independent testers are always cheaper"
+    ],
+    "answer": 0,
+    "explanation": "Independent testers bring different perspectives and biases, so they're more likely to find failures the author misses. A drawback is possible isolation from the development team.",
+    "reference": {
+      "section": "1.5.3",
+      "title": "Independence of testing",
+      "telegraph_url": "https://telegra.ph/CTFL-153--Independence-of-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 1,
+    "question": "Which is the best example of how testing contributes to success?",
+    "options": [
+      "Testers decide whether the product is released",
+      "Testers involved in requirements reviews detect ambiguities before code is written",
+      "Testing guarantees the product will meet user expectations",
+      "Testing replaces the need for quality assurance"
+    ],
+    "answer": 1,
+    "explanation": "Early tester involvement, such as in requirements reviews, finds defects early when they're cheap to fix. Release decisions belong to stakeholders, and testing can't guarantee quality.",
+    "reference": {
+      "section": "1.2.1",
+      "title": "Testing's contributions to success",
+      "telegraph_url": "https://telegra.ph/CTFL-121--Testings-contributions-to-success-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 1,
+    "question": "How does quality assurance (QA) differ from testing (quality control)?",
+    "options": [
+      "QA is product-oriented and corrective; testing is process-oriented",
+      "QA is process-oriented and preventive; testing is product-oriented and corrective",
+      "They are the same thing",
+      "QA only applies to safety-critical systems"
+    ],
+    "answer": 1,
+    "explanation": "QA focuses on establishing and improving processes to prevent defects. Testing is a form of quality control that evaluates the product to find defects.",
+    "reference": {
+      "section": "1.2.2",
+      "title": "Testing and quality assurance (QA)",
+      "telegraph_url": "https://telegra.ph/CTFL-122--Testing-and-quality-assurance-QA-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 2,
+    "question": "Which is a good testing practice that applies to every software development lifecycle?",
+    "options": [
+      "Testing starts only after coding is complete",
+      "Each development activity has a corresponding test activity",
+      "Only system testing is needed in Agile",
+      "Test analysis begins after deployment"
+    ],
+    "answer": 1,
+    "explanation": "Good practice in any SDLC: every development activity has a matching test activity, each test level has specific objectives, and test analysis and design start early.",
+    "reference": {
+      "section": "2.1.2",
+      "title": "Good testing practices in any lifecycle",
+      "telegraph_url": "https://telegra.ph/CTFL-212--Good-testing-practices-in-any-lifecycle-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 2,
+    "question": "A developer writes a failing test first, then just enough code to pass it, then refactors. What approach is this?",
+    "options": [
+      "Behaviour-driven development (BDD)",
+      "Acceptance test-driven development (ATDD)",
+      "Test-driven development (TDD)",
+      "Exploratory testing"
+    ],
+    "answer": 2,
+    "explanation": "That cycle (red, green, refactor) is TDD. ATDD derives tests from acceptance criteria with stakeholders, and BDD expresses behaviour in Given/When/Then form.",
+    "reference": {
+      "section": "2.1.3",
+      "title": "Testing as a driver for development (test-first)",
+      "telegraph_url": "https://telegra.ph/CTFL-213--Testing-as-a-driver-for-development-test-first-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 2,
+    "question": "Which test level focuses mainly on the interactions between components or systems?",
+    "options": [
+      "Component testing",
+      "Integration testing",
+      "System testing",
+      "Acceptance testing"
+    ],
+    "answer": 1,
+    "explanation": "Integration testing focuses on interfaces and interactions between components (component integration) or between systems (system integration).",
+    "reference": {
+      "section": "2.2.1",
+      "title": "Test levels",
+      "telegraph_url": "https://telegra.ph/CTFL-221--Test-levels-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 2,
+    "question": "Which is an example of a non-functional test type?",
+    "options": [
+      "Checking that a discount is calculated correctly",
+      "Measuring the response time with 1,000 concurrent users",
+      "Verifying that a required field rejects empty input",
+      "Checking that an order is saved to the database"
+    ],
+    "answer": 1,
+    "explanation": "Response time under load is performance efficiency, a non-functional quality characteristic. The others check what the system does, which is functional testing.",
+    "reference": {
+      "section": "2.2.2",
+      "title": "Test types",
+      "telegraph_url": "https://telegra.ph/CTFL-222--Test-types-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 2,
+    "question": "After a defect is fixed, the team runs tests to make sure the fix didn't break other areas. What is this called?",
+    "options": [
+      "Confirmation testing",
+      "Regression testing",
+      "Acceptance testing",
+      "Smoke testing"
+    ],
+    "answer": 1,
+    "explanation": "Regression testing checks that a change hasn't caused unintended side effects elsewhere. Confirmation testing checks that the original defect is actually fixed.",
+    "reference": {
+      "section": "2.2.3",
+      "title": "Confirmation and regression testing",
+      "telegraph_url": "https://telegra.ph/CTFL-223--Confirmation-and-regression-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 2,
+    "question": "Which statement about DevOps and testing is correct?",
+    "options": [
+      "DevOps removes the need for manual testing",
+      "Continuous integration with automated tests gives fast feedback on code quality",
+      "In DevOps, testing happens only in production",
+      "DevOps requires a separate test team"
+    ],
+    "answer": 1,
+    "explanation": "CI/CD pipelines with automated tests give fast feedback and support shift left. Manual testing, especially exploratory, is still needed.",
+    "reference": {
+      "section": "2.1.4",
+      "title": "DevOps and testing",
+      "telegraph_url": "https://telegra.ph/CTFL-214--DevOps-and-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 2,
+    "question": "A system that has been running for years is moved to a new cloud platform. What type of testing is triggered?",
+    "options": [
+      "Maintenance testing",
+      "Component testing",
+      "Acceptance test-driven development",
+      "Static analysis only"
+    ],
+    "answer": 0,
+    "explanation": "Maintenance testing is triggered by changes to a system in operation: modifications, upgrades, migration to another environment, or retirement.",
+    "reference": {
+      "section": "2.3",
+      "title": "Maintenance testing",
+      "telegraph_url": "https://telegra.ph/CTFL-23--Maintenance-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 2,
+    "question": "What is 'shift left' in testing?",
+    "options": [
+      "Moving testers to a different team",
+      "Performing testing activities earlier in the lifecycle",
+      "Testing only on the left side of the V-model",
+      "Delaying testing to reduce cost"
+    ],
+    "answer": 1,
+    "explanation": "Shift left means testing earlier, for example reviewing specifications, writing tests before code, and using CI. It finds defects when they're cheaper to fix.",
+    "reference": {
+      "section": "2.1.5",
+      "title": "Shift left",
+      "telegraph_url": "https://telegra.ph/CTFL-215--Shift-left-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 3,
+    "question": "Which is a benefit of static testing compared with dynamic testing?",
+    "options": [
+      "It can find failures in the running software",
+      "It can find defects in work products that aren't executable, such as requirements",
+      "It needs the software to be fully built",
+      "It replaces the need for dynamic testing"
+    ],
+    "answer": 1,
+    "explanation": "Static testing examines work products without running them, so it can find defects in requirements, designs and code early, including ones dynamic testing struggles to reach.",
+    "reference": {
+      "section": "3.1.2",
+      "title": "Value of static testing",
+      "telegraph_url": "https://telegra.ph/CTFL-312--Value-of-static-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 3,
+    "question": "Which review type is the most formal, follows a defined process with roles, and collects metrics?",
+    "options": [
+      "Informal review",
+      "Walkthrough",
+      "Technical review",
+      "Inspection"
+    ],
+    "answer": 3,
+    "explanation": "Inspection is the most formal review type. It has defined roles, entry and exit criteria, and collects metrics to improve the process.",
+    "reference": {
+      "section": "3.2.4",
+      "title": "Review types",
+      "telegraph_url": "https://telegra.ph/CTFL-324--Review-types-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 3,
+    "question": "In a review, who is responsible for running the review meeting effectively?",
+    "options": [
+      "Author",
+      "Moderator (facilitator)",
+      "Scribe (recorder)",
+      "Manager"
+    ],
+    "answer": 1,
+    "explanation": "The moderator (facilitator) ensures the review meetings run effectively, mediates, and creates a safe environment. The scribe records anomalies and decisions.",
+    "reference": {
+      "section": "3.2.3",
+      "title": "Roles in reviews",
+      "telegraph_url": "https://telegra.ph/CTFL-323--Roles-in-reviews-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 3,
+    "question": "Which activity comes first in the review process?",
+    "options": [
+      "Individual review",
+      "Communication and analysis",
+      "Planning",
+      "Fixing and reporting"
+    ],
+    "answer": 2,
+    "explanation": "The review process is: planning, review initiation, individual review, communication and analysis, then fixing and reporting.",
+    "reference": {
+      "section": "3.2.2",
+      "title": "Review process activities",
+      "telegraph_url": "https://telegra.ph/CTFL-322--Review-process-activities-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 3,
+    "question": "Which is a success factor for reviews?",
+    "options": [
+      "Using reviews to evaluate the performance of individual authors",
+      "Setting clear objectives and measurable exit criteria",
+      "Reviewing very large documents in one session",
+      "Skipping training for participants"
+    ],
+    "answer": 1,
+    "explanation": "Success factors include clear objectives, suitable review types, small chunks, adequate time, training, and not using results to evaluate people.",
+    "reference": {
+      "section": "3.2.5",
+      "title": "Success factors for reviews",
+      "telegraph_url": "https://telegra.ph/CTFL-325--Success-factors-for-reviews-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 3,
+    "question": "A static analysis tool reports a variable that is declared but never used. What kind of finding is this?",
+    "options": [
+      "A failure observed during execution",
+      "A defect found without running the code",
+      "A performance test result",
+      "An acceptance criterion"
+    ],
+    "answer": 1,
+    "explanation": "Static analysis examines code without running it, so findings like unused variables or unreachable code are defects (or code smells) found statically.",
+    "reference": {
+      "section": "3.1.3",
+      "title": "Static vs dynamic testing",
+      "telegraph_url": "https://telegra.ph/CTFL-313--Static-vs-dynamic-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "An age field accepts values from 18 to 65 inclusive. Using equivalence partitioning, how many partitions are there, counting valid and invalid?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "Three partitions: below 18 (invalid), 18 to 65 (valid), above 65 (invalid). One value from each covers them all.",
+    "reference": {
+      "section": "4.2.1",
+      "title": "Equivalence partitioning (EP)",
+      "telegraph_url": "https://telegra.ph/CTFL-421--Equivalence-partitioning-EP-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "An age field accepts 18 to 65 inclusive. Using 2-value boundary value analysis, which set of values covers all boundaries?",
+    "options": [
+      "18, 65",
+      "17, 18, 65, 66",
+      "17, 18, 19, 64, 65, 66",
+      "0, 18, 65, 100"
+    ],
+    "answer": 1,
+    "explanation": "2-value BVA tests each boundary value and its closest neighbour in the adjacent partition: 17 and 18 at the lower boundary, 65 and 66 at the upper.",
+    "reference": {
+      "section": "4.2.2",
+      "title": "Boundary value analysis (BVA)",
+      "telegraph_url": "https://telegra.ph/CTFL-422--Boundary-value-analysis-BVA-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "Same field (18 to 65 inclusive). Using 3-value boundary value analysis, how many distinct test values are needed?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    "answer": 2,
+    "explanation": "3-value BVA tests each boundary plus both neighbours: 17, 18, 19 and 64, 65, 66, which is 6 distinct values.",
+    "reference": {
+      "section": "4.2.2",
+      "title": "Boundary value analysis (BVA)",
+      "telegraph_url": "https://telegra.ph/CTFL-422--Boundary-value-analysis-BVA-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "A shipping rule depends on two conditions: 'member?' (Y/N) and 'order over 50?' (Y/N). How many columns does a full decision table have?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "8"
+    ],
+    "answer": 2,
+    "explanation": "With n binary conditions, a full decision table has 2^n rules (columns). Here 2^2 = 4.",
+    "reference": {
+      "section": "4.2.3",
+      "title": "Decision table testing",
+      "telegraph_url": "https://telegra.ph/CTFL-423--Decision-table-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "Which technique is best suited to testing a system whose behaviour depends on its current status and events, such as a vending machine?",
+    "options": [
+      "Equivalence partitioning",
+      "State transition testing",
+      "Statement testing",
+      "Checklist-based testing"
+    ],
+    "answer": 1,
+    "explanation": "State transition testing models states, events and transitions, so it suits systems whose response depends on history or current state.",
+    "reference": {
+      "section": "4.2.4",
+      "title": "State transition testing",
+      "telegraph_url": "https://telegra.ph/CTFL-424--State-transition-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "A state diagram has 4 states and 6 valid transitions. What is the minimum needed to achieve 100% valid transitions coverage?",
+    "options": [
+      "Every state visited at least once",
+      "Every valid transition exercised at least once",
+      "Every invalid transition attempted",
+      "Every pair of transitions tested"
+    ],
+    "answer": 1,
+    "explanation": "Valid transitions coverage (0-switch coverage) requires each of the 6 valid transitions to be exercised at least once.",
+    "reference": {
+      "section": "4.2.4",
+      "title": "State transition testing",
+      "telegraph_url": "https://telegra.ph/CTFL-424--State-transition-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "What does 100% statement coverage guarantee?",
+    "options": [
+      "Every decision outcome has been tested",
+      "Every executable statement has been executed at least once",
+      "The code is free of defects",
+      "All paths through the code have been tested"
+    ],
+    "answer": 1,
+    "explanation": "Statement coverage only guarantees each executable statement ran at least once. It doesn't guarantee all decision outcomes, paths, or defect-free code.",
+    "reference": {
+      "section": "4.3.1",
+      "title": "Statement testing and coverage",
+      "telegraph_url": "https://telegra.ph/CTFL-431--Statement-testing-and-coverage-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "Code: IF x > 10 THEN print('big') END IF. Which tests achieve 100% branch coverage?",
+    "options": [
+      "x = 15 only",
+      "x = 5 only",
+      "x = 15 and x = 5",
+      "x = 10 and x = 11 and x = 12"
+    ],
+    "answer": 2,
+    "explanation": "Branch coverage needs both the true and false outcomes. x = 15 takes the true branch and x = 5 takes the false branch (the implicit else).",
+    "reference": {
+      "section": "4.3.2",
+      "title": "Branch testing and coverage",
+      "telegraph_url": "https://telegra.ph/CTFL-432--Branch-testing-and-coverage-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "What is the relationship between branch coverage and statement coverage?",
+    "options": [
+      "100% statement coverage guarantees 100% branch coverage",
+      "100% branch coverage guarantees 100% statement coverage",
+      "They are unrelated",
+      "They always have the same value"
+    ],
+    "answer": 1,
+    "explanation": "Branch coverage subsumes statement coverage: if every branch is exercised, every statement is too. The reverse is not true.",
+    "reference": {
+      "section": "4.3.2",
+      "title": "Branch testing and coverage",
+      "telegraph_url": "https://telegra.ph/CTFL-432--Branch-testing-and-coverage-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "A tester uses past experience of where defects tend to occur, such as division by zero and empty inputs, to design tests. Which technique is this?",
+    "options": [
+      "Error guessing",
+      "Decision table testing",
+      "Statement testing",
+      "State transition testing"
+    ],
+    "answer": 0,
+    "explanation": "Error guessing is an experience-based technique that anticipates errors, defects and failures from the tester's knowledge, often using fault attacks.",
+    "reference": {
+      "section": "4.4.1",
+      "title": "Error guessing",
+      "telegraph_url": "https://telegra.ph/CTFL-441--Error-guessing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "Which is a key characteristic of exploratory testing?",
+    "options": [
+      "Tests are fully scripted in advance",
+      "Test design, execution and learning happen at the same time",
+      "It can only be done by developers",
+      "It requires 100% code coverage"
+    ],
+    "answer": 1,
+    "explanation": "In exploratory testing, tests are designed, executed and evaluated at the same time while the tester learns about the product, often in time-boxed sessions with a charter.",
+    "reference": {
+      "section": "4.4.2",
+      "title": "Exploratory testing",
+      "telegraph_url": "https://telegra.ph/CTFL-442--Exploratory-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "Which format is commonly used to write acceptance criteria in a scenario-oriented way?",
+    "options": [
+      "Given / When / Then",
+      "If / Else / End",
+      "Plan / Do / Check / Act",
+      "Input / Process / Output"
+    ],
+    "answer": 0,
+    "explanation": "Scenario-oriented acceptance criteria use Given/When/Then (as in BDD). Rule-oriented criteria use bullet lists or input/output tables.",
+    "reference": {
+      "section": "4.5.2",
+      "title": "Acceptance criteria",
+      "telegraph_url": "https://telegra.ph/CTFL-452--Acceptance-criteria-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "In collaborative user story writing, what do the '3 Cs' stand for?",
+    "options": [
+      "Card, Conversation, Confirmation",
+      "Code, Compile, Commit",
+      "Create, Check, Close",
+      "Cost, Coverage, Criteria"
+    ],
+    "answer": 0,
+    "explanation": "User stories have three parts: Card (the written story), Conversation (how it's used and clarified), and Confirmation (acceptance criteria).",
+    "reference": {
+      "section": "4.5.1",
+      "title": "Collaborative user story writing",
+      "telegraph_url": "https://telegra.ph/CTFL-451--Collaborative-user-story-writing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 5,
+    "question": "Which is typically part of a test plan?",
+    "options": [
+      "Detailed defect reports",
+      "Scope, objectives, approach, schedule and risks",
+      "Source code of the system",
+      "Final user manual"
+    ],
+    "answer": 1,
+    "explanation": "A test plan describes context, scope, objectives, assumptions, stakeholders, approach, schedule, budget, risks and entry/exit criteria.",
+    "reference": {
+      "section": "5.1.1",
+      "title": "The test plan",
+      "telegraph_url": "https://telegra.ph/CTFL-511--The-test-plan-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 5,
+    "question": "Which is a typical exit criterion?",
+    "options": [
+      "The test environment is available",
+      "Testers are trained",
+      "The planned coverage has been reached and no critical defects are open",
+      "The test basis is available"
+    ],
+    "answer": 2,
+    "explanation": "Exit criteria (definition of done) describe when to stop, such as coverage reached or defect thresholds met. The others are entry criteria (definition of ready).",
+    "reference": {
+      "section": "5.1.3",
+      "title": "Entry and exit criteria",
+      "telegraph_url": "https://telegra.ph/CTFL-513--Entry-and-exit-criteria-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 5,
+    "question": "A team estimates a task as: optimistic 4 days, most likely 6 days, pessimistic 14 days. Using three-point estimation (E = (a + 4m + b) / 6), what is the estimate?",
+    "options": [
+      "6 days",
+      "7 days",
+      "8 days",
+      "24 days"
+    ],
+    "answer": 1,
+    "explanation": "E = (4 + 4×6 + 14) / 6 = 42 / 6 = 7 days.",
+    "reference": {
+      "section": "5.1.4",
+      "title": "Estimation techniques",
+      "telegraph_url": "https://telegra.ph/CTFL-514--Estimation-techniques-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 5,
+    "question": "In the testing quadrants model, which quadrant contains technology-facing tests that support the team, such as component tests?",
+    "options": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+    ],
+    "answer": 0,
+    "explanation": "Q1 is technology-facing and supports the team (component and integration tests). Q2 is business-facing, supporting the team. Q3 is business-facing, critiquing the product. Q4 is technology-facing, critiquing the product.",
+    "reference": {
+      "section": "5.1.7",
+      "title": "Testing quadrants",
+      "telegraph_url": "https://telegra.ph/CTFL-517--Testing-quadrants-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 5,
+    "question": "Risk level is usually determined by which two factors?",
+    "options": [
+      "Cost and schedule",
+      "Likelihood and impact",
+      "Coverage and defects",
+      "Test cases and test data"
+    ],
+    "answer": 1,
+    "explanation": "Risk level combines risk likelihood (probability of occurring) and risk impact (the harm if it occurs).",
+    "reference": {
+      "section": "5.2.1",
+      "title": "Risk definition and attributes",
+      "telegraph_url": "https://telegra.ph/CTFL-521--Risk-definition-and-attributes-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 5,
+    "question": "Which is a product risk rather than a project risk?",
+    "options": [
+      "The test environment will be delivered late",
+      "Key testers may leave the team",
+      "The system may calculate tax amounts incorrectly",
+      "The budget may be cut"
+    ],
+    "answer": 2,
+    "explanation": "Product risks concern the quality of the product, such as incorrect calculations. Project risks affect the project's ability to reach its goals, such as delays, staffing and budget.",
+    "reference": {
+      "section": "5.2.2",
+      "title": "Project risks and product risks",
+      "telegraph_url": "https://telegra.ph/CTFL-522--Project-risks-and-product-risks-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 5,
+    "question": "Which is a test monitoring activity rather than test control?",
+    "options": [
+      "Re-prioritising tests when a risk changes",
+      "Collecting metrics on test progress against the plan",
+      "Changing the test schedule due to a late build",
+      "Adding test resources"
+    ],
+    "answer": 1,
+    "explanation": "Monitoring gathers information such as metrics to assess progress. Control uses that information to take corrective actions, such as re-prioritising or rescheduling.",
+    "reference": {
+      "section": "5.3",
+      "title": "Test monitoring, test control and test completion",
+      "telegraph_url": "https://telegra.ph/CTFL-53--Test-monitoring-test-control-and-test-completion-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 5,
+    "question": "What is the main purpose of configuration management in testing?",
+    "options": [
+      "To decide which tests to automate",
+      "To identify, version and track all test items and testware so tests are reproducible",
+      "To report defects to developers",
+      "To estimate test effort"
+    ],
+    "answer": 1,
+    "explanation": "Configuration management identifies and controls versions of test items and testware, so you know exactly what was tested and can reproduce it.",
+    "reference": {
+      "section": "5.4",
+      "title": "Configuration management",
+      "telegraph_url": "https://telegra.ph/CTFL-54--Configuration-management-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 5,
+    "question": "Which information is most important in a defect report so that developers can reproduce the issue?",
+    "options": [
+      "The tester's opinion of the developer",
+      "Steps to reproduce, expected and actual results, and the environment",
+      "The test plan's schedule",
+      "Only a one-line title"
+    ],
+    "answer": 1,
+    "explanation": "A useful defect report includes a clear title, steps to reproduce, expected and actual results, severity/priority, environment and test item version.",
+    "reference": {
+      "section": "5.5",
+      "title": "Defect management",
+      "telegraph_url": "https://telegra.ph/CTFL-55--Defect-management-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 6,
+    "question": "Which is a potential benefit of test automation?",
+    "options": [
+      "It removes the need for test design",
+      "It reduces repetitive manual work and gives more consistent, repeatable runs",
+      "It guarantees finding all defects",
+      "It needs no maintenance"
+    ],
+    "answer": 1,
+    "explanation": "Automation saves time on repetitive tasks, gives consistent repeatability and objective measures. It doesn't replace test design and needs maintenance.",
+    "reference": {
+      "section": "6.2",
+      "title": "Benefits and risks of test automation",
+      "telegraph_url": "https://telegra.ph/CTFL-62--Benefits-and-risks-of-test-automation-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 6,
+    "question": "Which is a risk of test automation?",
+    "options": [
+      "Faster feedback in CI",
+      "Unrealistic expectations about what the tool can do",
+      "Better consistency of regression tests",
+      "Easier access to test information"
+    ],
+    "answer": 1,
+    "explanation": "Risks include unrealistic expectations, underestimating time, cost and maintenance effort, over-reliance on the tool, and vendor dependency.",
+    "reference": {
+      "section": "6.2",
+      "title": "Benefits and risks of test automation",
+      "telegraph_url": "https://telegra.ph/CTFL-62--Benefits-and-risks-of-test-automation-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 6,
+    "question": "A tool that tracks requirements, test cases and defects and links them for traceability is an example of what?",
+    "options": [
+      "Test management tool",
+      "Static analysis tool",
+      "Performance testing tool",
+      "Debugging tool"
+    ],
+    "answer": 0,
+    "explanation": "Test management tools support managing the test process, traceability between requirements, tests and defects, and reporting.",
+    "reference": {
+      "section": "6.1",
+      "title": "Tool support for testing",
+      "telegraph_url": "https://telegra.ph/CTFL-61--Tool-support-for-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 1,
+    "question": "Which is a typical objective of testing?",
+    "options": [
+      "Proving the software has no defects",
+      "Reducing the level of risk of inadequate software quality",
+      "Writing the product requirements",
+      "Fixing defects in the code"
+    ],
+    "answer": 1,
+    "explanation": "Typical objectives include evaluating work products, triggering failures and finding defects, reducing risk, and building confidence. Testing can't prove absence of defects, and fixing is debugging.",
+    "reference": {
+      "section": "1.1.1",
+      "title": "Test objectives",
+      "telegraph_url": "https://telegra.ph/CTFL-111--Test-objectives-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 1,
+    "question": "Most defects found in a system turn out to be in two of its twenty modules. Which principle does this illustrate?",
+    "options": [
+      "Defects cluster together",
+      "Tests wear out",
+      "Testing is context dependent",
+      "Early testing saves time and money"
+    ],
+    "answer": 0,
+    "explanation": "Defect clustering: a small number of components usually contain most of the defects. This helps focus risk-based testing.",
+    "reference": {
+      "section": "1.3",
+      "title": "Testing principles",
+      "telegraph_url": "https://telegra.ph/CTFL-13--Testing-principles-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 1,
+    "question": "Testing a medical device is done very differently from testing a mobile game. Which principle applies?",
+    "options": [
+      "Exhaustive testing is impossible",
+      "Testing is context dependent",
+      "Absence-of-defects fallacy",
+      "Tests wear out"
+    ],
+    "answer": 1,
+    "explanation": "Testing is context dependent: there's no single universal approach. Risk, domain, regulation and lifecycle shape how testing is done.",
+    "reference": {
+      "section": "1.3",
+      "title": "Testing principles",
+      "telegraph_url": "https://telegra.ph/CTFL-13--Testing-principles-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 1,
+    "question": "Why is exhaustive testing impossible in practice?",
+    "options": [
+      "Testers lack the skills",
+      "The number of input combinations and preconditions is usually far too large",
+      "Tools can't run that many tests",
+      "Requirements are always wrong"
+    ],
+    "answer": 1,
+    "explanation": "Except for trivial cases, testing all combinations of inputs and preconditions isn't feasible. Instead, use test techniques, prioritisation and risk-based testing.",
+    "reference": {
+      "section": "1.3",
+      "title": "Testing principles",
+      "telegraph_url": "https://telegra.ph/CTFL-13--Testing-principles-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 1,
+    "question": "What is traceability between the test basis and testware mainly used for?",
+    "options": [
+      "Measuring developer productivity",
+      "Evaluating coverage and the impact of changes",
+      "Choosing a test tool",
+      "Replacing test reports"
+    ],
+    "answer": 1,
+    "explanation": "Traceability lets you see which requirements are covered by tests, assess the impact of changes, and support audits and reporting.",
+    "reference": {
+      "section": "1.4.4",
+      "title": "Traceability",
+      "telegraph_url": "https://telegra.ph/CTFL-144--Traceability-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 1,
+    "question": "Which activity belongs to test completion?",
+    "options": [
+      "Designing test cases",
+      "Archiving testware and analysing lessons learned",
+      "Creating test data",
+      "Running regression tests"
+    ],
+    "answer": 1,
+    "explanation": "Test completion happens at milestones: checking all defect reports are closed, archiving testware, handing over, and holding lessons learned or retrospectives.",
+    "reference": {
+      "section": "1.4.1",
+      "title": "Test activities and tasks",
+      "telegraph_url": "https://telegra.ph/CTFL-141--Test-activities-and-tasks-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 1,
+    "question": "Which skill is especially important for a tester when reporting defects to developers?",
+    "options": [
+      "Ability to write production code",
+      "Good communication, being constructive and focusing on facts rather than blame",
+      "Knowledge of accounting",
+      "Ability to approve releases"
+    ],
+    "answer": 1,
+    "explanation": "Testers often deliver bad news, so communicating constructively and neutrally about the product, not the person, is key. The 'whole team' approach depends on it.",
+    "reference": {
+      "section": "1.5.1",
+      "title": "Generic skills needed for testing",
+      "telegraph_url": "https://telegra.ph/CTFL-151--Generic-skills-needed-for-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 1,
+    "question": "What is the 'whole team approach'?",
+    "options": [
+      "Only testers are responsible for quality",
+      "Everyone on the team, with any relevant skills, can perform any task, and everyone is responsible for quality",
+      "The whole team must attend every review",
+      "Developers and testers work in separate rooms"
+    ],
+    "answer": 1,
+    "explanation": "In the whole team approach, everyone shares responsibility for quality, and testers collaborate closely with business representatives and developers.",
+    "reference": {
+      "section": "1.5.2",
+      "title": "Whole team approach",
+      "telegraph_url": "https://telegra.ph/CTFL-152--Whole-team-approach-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 1,
+    "question": "A programmer misunderstands a requirement and writes code that calculates interest monthly instead of yearly. What is the misunderstanding called?",
+    "options": [
+      "Failure",
+      "Defect",
+      "Error (mistake)",
+      "Incident"
+    ],
+    "answer": 2,
+    "explanation": "A human action that produces an incorrect result is an error (mistake). It can lead to a defect in the code, which may cause a failure when executed.",
+    "reference": {
+      "section": "1.2.3",
+      "title": "Errors, defects, failures and root causes",
+      "telegraph_url": "https://telegra.ph/CTFL-123--Errors-defects-failures-and-root-causes-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 1,
+    "question": "Which is a root cause of a defect?",
+    "options": [
+      "The incorrect output shown to the user",
+      "The fundamental reason for the defect, such as time pressure or unclear requirements",
+      "The test case that found it",
+      "The defect report ID"
+    ],
+    "answer": 1,
+    "explanation": "A root cause is the fundamental reason the problem occurred. Root cause analysis aims to address it so similar defects are prevented.",
+    "reference": {
+      "section": "1.2.3",
+      "title": "Errors, defects, failures and root causes",
+      "telegraph_url": "https://telegra.ph/CTFL-123--Errors-defects-failures-and-root-causes-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 2,
+    "question": "In an iterative or Agile lifecycle, what is typically true of testing?",
+    "options": [
+      "Testing happens only at the end of the project",
+      "Testing is done in each iteration, with heavy use of regression and automation",
+      "No test documentation exists at all",
+      "Testers don't take part in planning"
+    ],
+    "answer": 1,
+    "explanation": "In iterative models, each iteration delivers working software that needs testing, so regression testing and automation become very important.",
+    "reference": {
+      "section": "2.1.1",
+      "title": "Impact of the development lifecycle on testing",
+      "telegraph_url": "https://telegra.ph/CTFL-211--Impact-of-the-development-lifecycle-on-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 2,
+    "question": "Which test level is typically performed by developers in their development environment and often uses unit test frameworks?",
+    "options": [
+      "Component testing",
+      "System testing",
+      "System integration testing",
+      "Acceptance testing"
+    ],
+    "answer": 0,
+    "explanation": "Component (unit) testing focuses on components in isolation, is usually done by developers, and often needs harnesses or unit test frameworks.",
+    "reference": {
+      "section": "2.2.1",
+      "title": "Test levels",
+      "telegraph_url": "https://telegra.ph/CTFL-221--Test-levels-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 2,
+    "question": "Which test level evaluates end-to-end behaviour of the whole system, often in a production-like environment?",
+    "options": [
+      "Component testing",
+      "Component integration testing",
+      "System testing",
+      "Static testing"
+    ],
+    "answer": 2,
+    "explanation": "System testing looks at the overall behaviour and capabilities of the whole system, functional and non-functional, often by an independent test team.",
+    "reference": {
+      "section": "2.2.1",
+      "title": "Test levels",
+      "telegraph_url": "https://telegra.ph/CTFL-221--Test-levels-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 2,
+    "question": "Which is a form of acceptance testing?",
+    "options": [
+      "Unit testing",
+      "Operational acceptance testing",
+      "Static analysis",
+      "Component integration testing"
+    ],
+    "answer": 1,
+    "explanation": "Acceptance testing forms include user acceptance, operational acceptance, contractual and regulatory acceptance, and alpha/beta testing.",
+    "reference": {
+      "section": "2.2.1",
+      "title": "Test levels",
+      "telegraph_url": "https://telegra.ph/CTFL-221--Test-levels-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 2,
+    "question": "Which test type is based on the internal structure of the system?",
+    "options": [
+      "Functional testing",
+      "Black-box testing",
+      "White-box testing",
+      "Acceptance testing"
+    ],
+    "answer": 2,
+    "explanation": "White-box testing derives tests from the system's internal structure or implementation, such as code or architecture.",
+    "reference": {
+      "section": "2.2.2",
+      "title": "Test types",
+      "telegraph_url": "https://telegra.ph/CTFL-222--Test-types-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 2,
+    "question": "What should a retrospective mainly result in?",
+    "options": [
+      "Blame for missed defects",
+      "Identified improvements for future iterations or projects",
+      "A new test plan template only",
+      "Removal of the test team"
+    ],
+    "answer": 1,
+    "explanation": "Retrospectives discuss what went well, what didn't, and how to improve. The results feed into process improvement.",
+    "reference": {
+      "section": "2.1.6",
+      "title": "Retrospectives and process improvement",
+      "telegraph_url": "https://telegra.ph/CTFL-216--Retrospectives-and-process-improvement-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 2,
+    "question": "Testing the impact analysis for a change to a system in production is important because:",
+    "options": [
+      "It decides which tests to delete",
+      "It helps identify which areas might be affected and need regression testing",
+      "It removes the need for confirmation testing",
+      "It is only needed for new systems"
+    ],
+    "answer": 1,
+    "explanation": "Impact analysis assesses the consequences of a change, which helps decide the scope of regression testing in maintenance.",
+    "reference": {
+      "section": "2.3",
+      "title": "Maintenance testing",
+      "telegraph_url": "https://telegra.ph/CTFL-23--Maintenance-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 3,
+    "question": "Which work product can be examined by static testing?",
+    "options": [
+      "Only source code",
+      "Almost any readable work product: requirements, code, test plans, user stories, contracts",
+      "Only executable files",
+      "Only test results"
+    ],
+    "answer": 1,
+    "explanation": "Any work product that can be read and understood can be statically tested, including requirements, designs, code, testware and even contracts.",
+    "reference": {
+      "section": "3.1.1",
+      "title": "Work products examinable by static testing",
+      "telegraph_url": "https://telegra.ph/CTFL-311--Work-products-examinable-by-static-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 3,
+    "question": "Which defect is typically easier to find with static testing than with dynamic testing?",
+    "options": [
+      "Slow response time under load",
+      "An ambiguous or contradictory requirement",
+      "A crash under memory pressure",
+      "A user interface rendering issue on one browser"
+    ],
+    "answer": 1,
+    "explanation": "Static testing is good at finding defects in specifications, such as ambiguities, contradictions and omissions, as well as coding standard violations and unreachable code.",
+    "reference": {
+      "section": "3.1.3",
+      "title": "Static vs dynamic testing",
+      "telegraph_url": "https://telegra.ph/CTFL-313--Static-vs-dynamic-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 3,
+    "question": "In a walkthrough, who usually leads the session?",
+    "options": [
+      "The manager",
+      "The author",
+      "An external auditor",
+      "The scribe"
+    ],
+    "answer": 1,
+    "explanation": "Walkthroughs are led by the author. They can be used for education, building consensus, and finding defects.",
+    "reference": {
+      "section": "3.2.4",
+      "title": "Review types",
+      "telegraph_url": "https://telegra.ph/CTFL-324--Review-types-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 3,
+    "question": "Why is early and frequent stakeholder feedback valuable?",
+    "options": [
+      "It removes the need for testing",
+      "It helps prevent misunderstandings about requirements and ensures the product meets needs",
+      "It shortens the code",
+      "It replaces reviews"
+    ],
+    "answer": 1,
+    "explanation": "Early, frequent feedback catches misunderstandings about requirements before they become costly rework, and keeps the product aligned with stakeholder needs.",
+    "reference": {
+      "section": "3.2.1",
+      "title": "Benefits of early and frequent stakeholder feedback",
+      "telegraph_url": "https://telegra.ph/CTFL-321--Benefits-of-early-and-frequent-stakeholder-feedback-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "Which category of test technique derives tests from the specified behaviour without looking at internal structure?",
+    "options": [
+      "White-box",
+      "Black-box",
+      "Experience-based",
+      "Static"
+    ],
+    "answer": 1,
+    "explanation": "Black-box (specification-based) techniques derive tests from the specified behaviour. Examples are equivalence partitioning, BVA, decision tables and state transitions.",
+    "reference": {
+      "section": "4.1",
+      "title": "Test technique categories",
+      "telegraph_url": "https://telegra.ph/CTFL-41--Test-technique-categories-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "A password must be 8 to 12 characters long. Which length is from an invalid equivalence partition?",
+    "options": [
+      "8",
+      "10",
+      "12",
+      "13"
+    ],
+    "answer": 3,
+    "explanation": "Valid lengths are 8 to 12. 13 falls into the invalid partition above the upper boundary, as would 7 or fewer below.",
+    "reference": {
+      "section": "4.2.1",
+      "title": "Equivalence partitioning (EP)",
+      "telegraph_url": "https://telegra.ph/CTFL-421--Equivalence-partitioning-EP-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "A discount applies to orders of 100 to 499 (10%) and 500 or more (20%). Using 2-value BVA on these ranges, which values test the boundary between the two discounts?",
+    "options": [
+      "100 and 500",
+      "499 and 500",
+      "498 and 501",
+      "450 and 550"
+    ],
+    "answer": 1,
+    "explanation": "The boundary between the 10% and 20% partitions is between 499 and 500. 2-value BVA tests both of those values.",
+    "reference": {
+      "section": "4.2.2",
+      "title": "Boundary value analysis (BVA)",
+      "telegraph_url": "https://telegra.ph/CTFL-422--Boundary-value-analysis-BVA-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "In equivalence partitioning, what is 'Each Choice coverage' used for?",
+    "options": [
+      "Testing all combinations of partitions from several parameters",
+      "Making sure each partition of each parameter is covered at least once",
+      "Covering all branches in code",
+      "Testing invalid transitions"
+    ],
+    "answer": 1,
+    "explanation": "With multiple parameters, Each Choice coverage requires each partition from each parameter to be used in at least one test case.",
+    "reference": {
+      "section": "4.2.1",
+      "title": "Equivalence partitioning (EP)",
+      "telegraph_url": "https://telegra.ph/CTFL-421--Equivalence-partitioning-EP-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "In a decision table, what does a '-' (don't care) in a condition mean?",
+    "options": [
+      "The condition is invalid",
+      "The value of the condition doesn't affect the outcome for that rule",
+      "The rule is untestable",
+      "The action is never executed"
+    ],
+    "answer": 1,
+    "explanation": "A '-' means the condition's value is irrelevant for that rule, which allows columns to be merged and the table minimised.",
+    "reference": {
+      "section": "4.2.3",
+      "title": "Decision table testing",
+      "telegraph_url": "https://telegra.ph/CTFL-423--Decision-table-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "Which defect is decision table testing especially good at revealing?",
+    "options": [
+      "Memory leaks",
+      "Missing or contradictory combinations of business rules",
+      "Slow database queries",
+      "Spelling mistakes"
+    ],
+    "answer": 1,
+    "explanation": "Decision tables systematically list combinations of conditions, so they expose gaps and contradictions in business rules.",
+    "reference": {
+      "section": "4.2.3",
+      "title": "Decision table testing",
+      "telegraph_url": "https://telegra.ph/CTFL-423--Decision-table-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "What is a test charter used for?",
+    "options": [
+      "Scripted testing with detailed steps",
+      "Guiding an exploratory testing session with its objective",
+      "Recording code coverage",
+      "Signing off acceptance"
+    ],
+    "answer": 1,
+    "explanation": "In session-based exploratory testing, a test charter states the session's objective and focus, guiding the tester without scripting every step.",
+    "reference": {
+      "section": "4.4.2",
+      "title": "Exploratory testing",
+      "telegraph_url": "https://telegra.ph/CTFL-442--Exploratory-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "What is checklist-based testing?",
+    "options": [
+      "Testing that covers every line of code",
+      "Designing and running tests to cover test conditions from a checklist built on experience and knowledge",
+      "A formal review technique",
+      "Writing acceptance criteria"
+    ],
+    "answer": 1,
+    "explanation": "In checklist-based testing, testers cover conditions from a checklist built from experience, knowledge of what's important to users, or knowledge of why software fails.",
+    "reference": {
+      "section": "4.4.3",
+      "title": "Checklist-based testing",
+      "telegraph_url": "https://telegra.ph/CTFL-443--Checklist-based-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "A state model has states Off, On and Standby. The event 'press power' while in Off should move to On. A test tries 'press standby' while in Off, which isn't allowed. What does this test cover?",
+    "options": [
+      "A valid transition",
+      "An invalid transition",
+      "A boundary value",
+      "A decision rule"
+    ],
+    "answer": 1,
+    "explanation": "Trying an event that isn't defined for the current state tests an invalid transition. All transitions coverage includes these.",
+    "reference": {
+      "section": "4.2.4",
+      "title": "State transition testing",
+      "telegraph_url": "https://telegra.ph/CTFL-424--State-transition-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "Which white-box coverage is generally considered stronger?",
+    "options": [
+      "Statement coverage",
+      "Branch coverage",
+      "They are equally strong",
+      "Neither can be measured"
+    ],
+    "answer": 1,
+    "explanation": "Branch coverage is stronger because 100% branch coverage includes 100% statement coverage, but not the other way round.",
+    "reference": {
+      "section": "4.3.2",
+      "title": "Branch testing and coverage",
+      "telegraph_url": "https://telegra.ph/CTFL-432--Branch-testing-and-coverage-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "What is a main benefit of white-box testing?",
+    "options": [
+      "It needs no knowledge of the code",
+      "It considers the whole implementation, so it can find defects even when specifications are vague or missing",
+      "It always finds missing requirements",
+      "It replaces black-box testing"
+    ],
+    "answer": 1,
+    "explanation": "White-box testing covers the actual implementation, so it helps find defects even with poor specs. It can't find missing requirements, since unimplemented features aren't in the code.",
+    "reference": {
+      "section": "4.3.3",
+      "title": "The value of white-box testing",
+      "telegraph_url": "https://telegra.ph/CTFL-433--The-value-of-white-box-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 4,
+    "question": "A team writes acceptance tests in workshops with business, development and testing before implementing a story. What is this approach?",
+    "options": [
+      "Test-driven development",
+      "Acceptance test-driven development (ATDD)",
+      "Static analysis",
+      "Error guessing"
+    ],
+    "answer": 1,
+    "explanation": "ATDD is a test-first approach where acceptance tests are created collaboratively from acceptance criteria before development, then automated where possible.",
+    "reference": {
+      "section": "4.5.3",
+      "title": "Acceptance test-driven development (ATDD)",
+      "telegraph_url": "https://telegra.ph/CTFL-453--Acceptance-test-driven-development-ATDD-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 5,
+    "question": "In risk-based testing, how should test effort usually be allocated?",
+    "options": [
+      "Equally to every feature",
+      "More effort to higher-risk areas",
+      "Only to features the developers choose",
+      "Only to the newest features"
+    ],
+    "answer": 1,
+    "explanation": "Risk-based testing uses risk analysis to choose, prioritise and allocate effort: higher risk gets more and earlier testing.",
+    "reference": {
+      "section": "5.2.3",
+      "title": "Product risk analysis",
+      "telegraph_url": "https://telegra.ph/CTFL-523--Product-risk-analysis-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 5,
+    "question": "Which estimation technique uses experts estimating independently, discussing outliers, and re-estimating until agreement?",
+    "options": [
+      "Ratio-based estimation",
+      "Extrapolation",
+      "Wideband Delphi (e.g. Planning Poker)",
+      "Three-point estimation"
+    ],
+    "answer": 2,
+    "explanation": "Wideband Delphi is expert-based. Experts estimate in isolation, discuss differences and iterate. Planning Poker is a variant used in Agile teams.",
+    "reference": {
+      "section": "5.1.4",
+      "title": "Estimation techniques",
+      "telegraph_url": "https://telegra.ph/CTFL-514--Estimation-techniques-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 5,
+    "question": "A previous project used a dev-to-test effort ratio of 3:2. The new project's development effort is 600 person-days. Using ratio-based estimation, what is the test effort?",
+    "options": [
+      "200 person-days",
+      "300 person-days",
+      "400 person-days",
+      "900 person-days"
+    ],
+    "answer": 2,
+    "explanation": "With a 3:2 ratio, test effort = 600 × 2/3 = 400 person-days.",
+    "reference": {
+      "section": "5.1.4",
+      "title": "Estimation techniques",
+      "telegraph_url": "https://telegra.ph/CTFL-514--Estimation-techniques-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 5,
+    "question": "Which is a test prioritisation strategy?",
+    "options": [
+      "Risk-based, coverage-based, or requirements-based prioritisation",
+      "Alphabetical order of test names",
+      "Order in which testers were hired",
+      "Random order only"
+    ],
+    "answer": 0,
+    "explanation": "The syllabus names risk-based, coverage-based and requirements-based prioritisation, while also respecting dependencies between tests.",
+    "reference": {
+      "section": "5.1.5",
+      "title": "Test case prioritisation",
+      "telegraph_url": "https://telegra.ph/CTFL-515--Test-case-prioritisation-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 5,
+    "question": "What does the test pyramid suggest?",
+    "options": [
+      "Most tests should be slow end-to-end UI tests",
+      "Have many fast, low-level tests and fewer high-level end-to-end tests",
+      "All levels need the same number of tests",
+      "Only manual tests belong at the top"
+    ],
+    "answer": 1,
+    "explanation": "The test pyramid recommends many small, fast, isolated lower-level tests and fewer slower, more complex high-level tests.",
+    "reference": {
+      "section": "5.1.6",
+      "title": "Test pyramid",
+      "telegraph_url": "https://telegra.ph/CTFL-516--Test-pyramid-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 5,
+    "question": "Which risk response means taking actions to reduce a risk's likelihood or impact?",
+    "options": [
+      "Risk acceptance",
+      "Risk mitigation",
+      "Risk transfer",
+      "Contingency planning"
+    ],
+    "answer": 1,
+    "explanation": "Mitigation reduces likelihood or impact, for example by testing. Other responses include acceptance, transfer, and contingency plans.",
+    "reference": {
+      "section": "5.2.4",
+      "title": "Product risk control",
+      "telegraph_url": "https://telegra.ph/CTFL-524--Product-risk-control-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 5,
+    "question": "A test progress report during an iteration typically includes:",
+    "options": [
+      "Only the final release decision",
+      "Progress against plan, blockers, metrics and next steps",
+      "The project's source code",
+      "Personal performance reviews"
+    ],
+    "answer": 1,
+    "explanation": "Test progress reports cover the testing period, progress against the plan, impediments, metrics, new or changed risks, and planned testing.",
+    "reference": {
+      "section": "5.3.2",
+      "title": "Test reports",
+      "telegraph_url": "https://telegra.ph/CTFL-532--Test-reports-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 5,
+    "question": "Which describes the severity of a defect?",
+    "options": [
+      "How urgently it must be fixed",
+      "The degree of impact the defect has on the system",
+      "Who found it",
+      "When it was reported"
+    ],
+    "answer": 1,
+    "explanation": "Severity is the impact on the system or stakeholders. Priority is how urgently it should be fixed. A high-severity defect can have low priority, and the reverse.",
+    "reference": {
+      "section": "5.5",
+      "title": "Defect management",
+      "telegraph_url": "https://telegra.ph/CTFL-55--Defect-management-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 6,
+    "question": "What should be considered before introducing a test automation tool?",
+    "options": [
+      "Only the tool's price",
+      "Expected benefits and costs, the effort to maintain scripts, and the team's skills",
+      "Whether the tool has a nice logo",
+      "Nothing; tools always help"
+    ],
+    "answer": 1,
+    "explanation": "Introducing a tool needs realistic expectations, effort for scripts and maintenance, training, and a clear cost-benefit view. Pilot projects help.",
+    "reference": {
+      "section": "6.2",
+      "title": "Benefits and risks of test automation",
+      "telegraph_url": "https://telegra.ph/CTFL-62--Benefits-and-risks-of-test-automation-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  },
+  {
+    "chapter": 6,
+    "question": "Tools that support executing tests automatically and comparing actual with expected results belong to which category?",
+    "options": [
+      "Static testing tools",
+      "Test execution and coverage tools",
+      "Collaboration tools",
+      "Management tools only"
+    ],
+    "answer": 1,
+    "explanation": "Test execution and coverage tools support automated test execution and coverage measurement.",
+    "reference": {
+      "section": "6.1",
+      "title": "Tool support for testing",
+      "telegraph_url": "https://telegra.ph/CTFL-61--Tool-support-for-testing-12-24",
+      "syllabus_url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    }
+  }
+]

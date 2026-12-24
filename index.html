@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CTFL practice exam</title>
+<script src="https://telegram.org/js/telegram-web-app.js?64"></script>
+<style>
+:root {
+  color-scheme: light;
+  --bg: var(--tg-theme-secondary-bg-color, #eef1f4);
+  --card: var(--tg-theme-section-bg-color, var(--tg-theme-bg-color, #ffffff));
+  --text: var(--tg-theme-text-color, #14202b);
+  --hint: var(--tg-theme-subtitle-text-color, #5b6b7a);
+  --accent: var(--tg-theme-button-color, #1f7ac2);
+  --on-accent: var(--tg-theme-button-text-color, #ffffff);
+  --line: color-mix(in srgb, var(--text) 14%, transparent);
+  --soft: color-mix(in srgb, var(--accent) 12%, var(--card));
+  --good: #14753f; --good-bg: #e2f5ea;
+  --bad: #b3261e;  --bad-bg: #fdeae8;
+  --flag: #a35a00;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--tg-theme-secondary-bg-color, #10171e);
+  --card: var(--tg-theme-section-bg-color, var(--tg-theme-bg-color, #1b252f));
+  --text: var(--tg-theme-text-color, #f0f4f7);
+  --hint: var(--tg-theme-subtitle-text-color, #9fb0bf);
+  --good: #7fdca4; --good-bg: #17392a;
+  --bad: #ff9c93;  --bad-bg: #45211f;
+  --flag: #f5b85c;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-wrap: anywhere;
+}
+#app {
+  max-width: 640px; margin: 0 auto; min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column; gap: 16px;
+  padding: calc(16px + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)) 16px
+           calc(16px + max(env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px)));
+}
+h1, h2, p { margin: 0; }
+h1 { font-size: 26px; line-height: 1.2; text-wrap: balance; }
+h1:focus, h2:focus { outline: none; }
+h2 { font-size: 17px; line-height: 1.3; }
+.hint { color: var(--hint); font-size: 14px; }
+.num { font-variant-numeric: tabular-nums; }
+.row > .num { white-space: nowrap; }
+.card { background: var(--card); border-radius: 14px; padding: 16px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+button {
+  font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
+  min-height: 48px; border-radius: 12px; padding: 10px 16px; touch-action: manipulation;
+}
+button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: .4; cursor: default; }
+.primary { background: var(--accent); color: var(--on-accent); font-weight: 600; width: 100%; }
+.second { background: var(--soft); font-weight: 600; width: 100%; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.facts b { display: block; font-size: 22px; line-height: 1.2; }
+
+/* exam */
+.top { position: sticky; top: 0; z-index: 2; background: var(--bg); margin: 0 -16px; padding: 8px 16px;
+  top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)); }
+.top button { background: var(--card); font-weight: 600; padding: 8px 14px; }
+.track { height: 4px; border-radius: 2px; background: var(--line); margin-top: 8px; overflow: hidden; }
+.track i { display: block; height: 100%; background: var(--accent); }
+.late { color: var(--bad); }
+.question { font-size: 19px; line-height: 1.4; font-weight: 600; white-space: pre-line; }
+.opt {
+  width: 100%; display: flex; gap: 12px; align-items: flex-start; text-align: left;
+  background: var(--card); border: 2px solid transparent; padding: 13px 14px; min-height: 56px;
+}
+.opt .letter {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 14px; font-weight: 700; background: var(--soft);
+}
+.opt .body { padding-top: 2px; }
+.opt[aria-checked="true"] { border-color: var(--accent); background: var(--soft); }
+.opt[aria-checked="true"] .letter { background: var(--accent); color: var(--on-accent); }
+.foot { margin-top: auto; display: flex; gap: 10px; position: sticky; bottom: 0; background: var(--bg);
+  margin-left: -16px; margin-right: -16px; padding: 10px 16px calc(6px + env(safe-area-inset-bottom)); }
+.foot .second { flex: 0 0 auto; width: auto; }
+.flag { min-height: 44px; padding: 6px 12px; color: var(--hint); font-size: 14px; font-weight: 600; margin-right: -12px; }
+.flag[aria-pressed="true"] { color: var(--flag); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 8px; }
+.grid button { padding: 0; background: var(--card); border: 2px solid var(--line); position: relative; font-weight: 600; }
+.grid .done { background: var(--soft); border-color: var(--accent); }
+.grid .marked::after { content: "⚑"; position: absolute; top: -2px; right: 4px; font-size: 13px; color: var(--flag); }
+
+/* result + review */
+.score { font-size: 56px; line-height: 1; font-weight: 700; letter-spacing: -.02em; }
+.score small { font-size: 24px; font-weight: 600; color: var(--hint); letter-spacing: 0; }
+.verdict { font-weight: 700; font-size: 18px; }
+.pass { color: var(--good); } .fail { color: var(--bad); }
+.scale { position: relative; height: 10px; border-radius: 5px; background: var(--line); margin: 4px 0 24px; }
+.scale i { display: block; height: 100%; border-radius: 5px; background: currentColor; }
+.scale span { position: absolute; top: -4px; height: 18px; border-left: 2px solid var(--text); }
+.scale em { position: absolute; top: 18px; font-style: normal; font-size: 13px; color: var(--hint); transform: translateX(-50%); white-space: nowrap; }
+.chap .track { height: 6px; border-radius: 3px; margin-top: 6px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--card); border-radius: 12px; padding: 4px; }
+.seg button { min-height: 44px; border-radius: 9px; font-weight: 600; font-size: 15px; padding: 6px; }
+.seg [aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.ans { display: flex; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); }
+.ans b { flex: none; }
+.ans small { display: block; font-size: 13px; font-weight: 600; }
+.ans.right { background: var(--good-bg); border-color: var(--good); } .ans.right b, .ans.right small { color: var(--good); }
+.ans.wrong { background: var(--bad-bg); border-color: var(--bad); } .ans.wrong b, .ans.wrong small { color: var(--bad); }
+.hist > div { padding: 12px 0; border-top: 1px solid var(--line); }
+.hist > div:first-child { border-top: 0; padding-top: 0; } .hist > div:last-child { padding-bottom: 0; }
+</style>
+</head>
+<body>
+<main id="app"><p class="hint">Loading questions…</p></main>
+<script>
+"use strict";
+/* Exam rules: keep these the same as in bot.py. */
+const EXAM_SIZE = 40, PASS_MARK = 26, LIMIT_MIN = 60;
+const WEIGHTS = {1: 8, 2: 6, 3: 4, 4: 11, 5: 9, 6: 2};
+const CHAPTERS = {
+  1: "Fundamentals of Testing", 2: "Testing Throughout the SDLC", 3: "Static Testing",
+  4: "Test Analysis and Design", 5: "Managing the Test Activities", 6: "Test Tools",
+};
+const LETTERS = "ABCDEFGH", NONE = "-";
+
+/* ---------- Telegram ---------- */
+const tg = window.Telegram?.WebApp;
+const inTelegram = !!tg?.initData;
+const has = v => inTelegram && tg.isVersionAtLeast(v);
+const buzz = () => { if (has("6.1")) tg.HapticFeedback.selectionChanged(); };
+
+function applyTheme() {
+  const dark = inTelegram ? tg.colorScheme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  if (has("6.1")) { tg.setHeaderColor("secondary_bg_color"); tg.setBackgroundColor("secondary_bg_color"); }
+}
+function ask(message) {
+  return new Promise(done => has("6.2") ? tg.showConfirm(message, done) : done(confirm(message)));
+}
+function openLink(url) {
+  if (inTelegram) tg.openLink(url, {try_instant_view: true});
+  else window.open(url, "_blank", "noopener");
+}
+
+/* ---------- Saving: on this device, plus Telegram's cloud so it follows the user ---------- */
+const cloud = has("6.9") ? tg.CloudStorage : null;
+const prefix = `ctfl:${tg?.initDataUnsafe?.user?.id ?? "local"}:`;
+const KEYS = ["history", "active", "last", "seen0", "seen1", "seen2", "seen3"];
+let cloudReady = false;
+const waiting = new Map();
+let flushTimer;
+
+function parse(text) { try { return JSON.parse(text) || null; } catch { return null; } }
+function readLocal(key) { try { return parse(localStorage.getItem(prefix + key)); } catch { return null; } }
+function save(key, value) {
+  const text = JSON.stringify(value);
+  try { localStorage.setItem(prefix + key, text); } catch { /* storage is off: the cloud copy still works */ }
+  if (!cloudReady) return;
+  waiting.set(key, text);
+  clearTimeout(flushTimer);
+  flushTimer = setTimeout(flush, 800);
+}
+function flush() {
+  for (const [key, text] of waiting) cloud.setItem(key, text, err => { if (err) console.warn("Cloud save failed:", key, err); });
+  waiting.clear();
+}
+function readCloud() {
+  if (!cloud) return Promise.resolve(null);
+  return new Promise(done => {
+    const timer = setTimeout(() => done(null), 4000);
+    try {
+      cloud.getItems(KEYS, (err, values) => { clearTimeout(timer); done(err ? null : values); });
+    } catch { clearTimeout(timer); done(null); }
+  });
+}
+
+const store = {history: [], active: null, last: null, seen: {}};
+async function loadStore() {
+  const remote = await readCloud();
+  cloudReady = remote !== null;
+  const both = key => [readLocal(key), remote ? parse(remote[key]) : null].filter(Boolean);
+  const newest = key => both(key).sort((a, b) => b.u - a.u)[0] || null;
+  const byId = new Map(both("history").flat().map(h => [h.id, h]));
+  store.history = [...byId.values()].sort((a, b) => a.id - b.id);
+  store.active = newest("active");
+  store.last = newest("last");
+  for (let i = 0; i < 4; i++)
+    for (const part of both("seen" + i))
+      for (const [k, n] of Object.entries(part)) store.seen[k] = Math.max(store.seen[k] || 0, n);
+}
+function saveExam(key, exam) { exam.u = Date.now(); save(key, exam); }
+function saveSeen() {
+  const parts = [{}, {}, {}, {}];   // split up because one cloud value holds at most 4096 characters
+  for (const [k, n] of Object.entries(store.seen)) parts[k.charCodeAt(k.length - 1) % 4][k] = n;
+  parts.forEach((p, i) => save("seen" + i, p));
+}
+
+/* ---------- Exam logic (same rules as the bot) ---------- */
+let bank = new Map();   // question id -> question
+function idOf(text) {   // stable id, so questions.json can be reordered or extended
+  let h = 2166136261;
+  for (const c of text) h = Math.imul(h ^ c.codePointAt(0), 16777619);
+  return (h >>> 0).toString(36);
+}
+function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function pickQuestions() {
+  const leastSeen = ids => shuffle(ids).sort((a, b) => (store.seen[a] || 0) - (store.seen[b] || 0));
+  const all = [...bank.keys()];
+  let chosen = [];
+  for (const [ch, n] of Object.entries(WEIGHTS))
+    chosen.push(...leastSeen(all.filter(id => bank.get(id).chapter === +ch)).slice(0, n));
+  if (chosen.length < EXAM_SIZE)
+    chosen.push(...leastSeen(all.filter(id => !chosen.includes(id))).slice(0, EXAM_SIZE - chosen.length));
+  return shuffle(chosen).sort((a, b) => bank.get(a).chapter - bank.get(b).chapter);
+}
+function newExam() {
+  const q = pickQuestions(), now = Date.now();
+  return {
+    id: now, start: now, q,
+    p: q.map(id => shuffle([...bank.get(id).options.keys()]).join("")),  // option order per question
+    a: q.map(() => NONE), f: q.map(() => 0), pos: 0,
+  };
+}
+const usable = e => !!e && !e.gone && Array.isArray(e.q) && e.q.length > 0 &&
+  e.q.every((id, i) => bank.has(id) && e.p[i].length === bank.get(id).options.length);
+const isRight = (e, i) => e.a[i] === String(bank.get(e.q[i]).answer);
+function grade(e) {
+  const chapters = {};
+  let score = 0;
+  e.q.forEach((id, i) => {
+    const c = chapters[bank.get(id).chapter] ??= [0, 0];
+    if (isRight(e, i)) { c[0]++; score++; }
+    c[1]++;
+  });
+  return {score, total: e.q.length, chapters, minutes: Math.round((e.end - e.start) / 60000)};
+}
+
+/* ---------- Screens ---------- */
+const app = document.getElementById("app");
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "onclick") n.onclick = v;
+    else if (k === "style") n.style.cssText = v;
+    else if (v !== false && v != null) n.setAttribute(k === "cls" ? "class" : k, v === true ? "" : v);
+  }
+  n.append(...kids.flat().filter(k => k != null && k !== false));
+  return n;
+}
+let ticker, goBack = null;
+function show(back, ...nodes) {
+  clearInterval(ticker);
+  goBack = back;
+  if (has("6.1")) back ? tg.BackButton.show() : tg.BackButton.hide();
+  else if (back) nodes.push(el("button", {cls: "second", onclick: back}, "Back"));
+  app.replaceChildren(...nodes.flat().filter(Boolean));
+  scrollTo(0, 0);
+  const h = app.querySelector("h1, h2");
+  if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); }
+}
+const chapterRows = chapters => Object.keys(chapters).map(ch => {
+  const [right, n] = chapters[ch];
+  return el("div", {cls: "chap"},
+    el("div", {cls: "row"}, el("span", {}, `${ch}. ${CHAPTERS[ch] || "Other"}`), el("b", {cls: "num"}, `${right}/${n}`)),
+    el("div", {cls: "track", "aria-hidden": "true"}, el("i", {style: `width:${right / n * 100}%`})));
+});
+
+function home() {
+  if (inTelegram && has("6.2")) tg.disableClosingConfirmation();
+  const e = usable(store.active) ? store.active : null;
+  const answered = e ? e.a.filter(x => x !== NONE).length : 0;
+  const best = store.history.length ? Math.max(...store.history.map(h => h.s)) : null;
+  show(null,
+    el("div", {cls: "stack", style: "gap:6px;margin-top:8px"},
+      el("h1", {}, "ISTQB Foundation Level practice"),
+      el("p", {cls: "hint"}, "CTFL v4.0.1. Questions follow the real exam's split across the 6 chapters.")),
+    el("div", {cls: "card facts"},
+      [[EXAM_SIZE, "questions"], [PASS_MARK, "to pass"], [LIMIT_MIN, "minutes"]].map(([n, t]) =>
+        el("div", {}, el("b", {cls: "num"}, n), el("span", {cls: "hint"}, t)))),
+    e
+      ? el("div", {cls: "card stack"},
+          el("h2", {}, "You have an exam in progress"),
+          el("p", {cls: "hint"}, `${answered} of ${e.q.length} answered. The clock is still running.`),
+          el("button", {cls: "primary", onclick: () => question(e.pos)}, "Continue exam"),
+          el("button", {cls: "second", onclick: async () => {
+            if (await ask("Quit this exam? It won't count in your results.")) { dropActive(); home(); }
+          }}, "Quit exam"))
+      : el("button", {cls: "primary", onclick: startExam}, "Start exam"),
+    store.history.length
+      ? el("button", {cls: "second", onclick: results}, `My results (best ${best}/${EXAM_SIZE})`) : null,
+    usable(store.last)
+      ? el("button", {cls: "second", onclick: () => review(home)}, "Review last exam") : null);
+}
+function dropActive() { store.active = {gone: 1}; saveExam("active", store.active); }
+function startExam() {
+  store.active = newExam();
+  saveExam("active", store.active);
+  question(0);
+}
+
+function clockText(e) {
+  const left = LIMIT_MIN * 60 - Math.floor((Date.now() - e.start) / 1000), s = Math.abs(left);
+  const t = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  return left >= 0 ? `${t} left` : `${t} over`;
+}
+function clock(e) {
+  const node = el("span", {cls: "num hint", role: "timer"});
+  const tick = () => {
+    node.textContent = clockText(e);
+    node.classList.toggle("late", Date.now() - e.start > LIMIT_MIN * 60000);
+  };
+  tick();
+  return [node, () => { ticker = setInterval(tick, 1000); }];
+}
+
+function question(pos) {
+  const e = store.active, q = bank.get(e.q[pos]), n = e.q.length;
+  if (has("6.2")) tg.enableClosingConfirmation();
+  if (e.pos !== pos) { e.pos = pos; saveExam("active", e); }
+  const [timer, run] = clock(e);
+  const next = el("button", {cls: "primary", onclick: () => pos + 1 < n ? question(pos + 1) : overview()});
+  const label = () => { next.textContent = pos + 1 === n ? "Check and finish" : e.a[pos] === NONE ? "Skip for now" : "Next"; };
+  label();
+  const options = [...e.p[pos]].map((o, k) => el("button", {
+    cls: "opt", role: "radio", "aria-checked": String(e.a[pos] === o),
+    onclick: ev => {
+      e.a[pos] = o; saveExam("active", e); buzz(); label();
+      options.forEach(b => b.setAttribute("aria-checked", String(b === ev.currentTarget)));
+    },
+  }, el("span", {cls: "letter"}, LETTERS[k]), el("span", {cls: "body"}, q.options[+o])));
+  const flag = el("button", {cls: "flag", "aria-pressed": String(!!e.f[pos]), onclick: () => {
+    e.f[pos] = e.f[pos] ? 0 : 1; saveExam("active", e); buzz();
+    flag.setAttribute("aria-pressed", String(!!e.f[pos]));
+    flag.textContent = e.f[pos] ? "⚑ Flagged" : "⚐ Flag";
+  }}, e.f[pos] ? "⚑ Flagged" : "⚐ Flag");
+  show(home,
+    el("div", {cls: "top"},
+      el("div", {cls: "row"},
+        el("button", {cls: "num", onclick: overview, "aria-label": `Question ${pos + 1} of ${n}. Show all questions`}, `${pos + 1} of ${n} ▾`), timer),
+      el("div", {cls: "track", "aria-hidden": "true"}, el("i", {style: `width:${(pos + 1) / n * 100}%`}))),
+    el("div", {},
+      el("div", {cls: "row"}, el("span", {cls: "hint"}, `Chapter ${q.chapter}. ${CHAPTERS[q.chapter] || ""}`), flag),
+      el("h2", {cls: "question", id: "qt"}, q.question)),
+    el("div", {cls: "stack", role: "radiogroup", "aria-labelledby": "qt", style: "gap:10px"}, options),
+    reference(q, true),
+    el("div", {cls: "foot"},
+      el("button", {cls: "second", disabled: pos === 0, onclick: () => question(pos - 1)}, "Previous"), next));
+  run();
+}
+
+function overview() {
+  const e = store.active, open = e.a.filter(x => x === NONE).length, flagged = e.f.filter(Boolean).length;
+  const [timer, run] = clock(e);
+  show(() => question(e.pos),
+    el("div", {cls: "row"}, el("h1", {}, "All questions"), timer),
+    el("p", {cls: "hint"}, open ? `${open} not answered yet.` : "Everything is answered.",
+      flagged ? ` ${flagged} flagged.` : "", " Tap a number to go to that question."),
+    el("div", {cls: "grid"}, e.q.map((_, i) => el("button", {
+      cls: `num ${e.a[i] !== NONE ? "done" : ""} ${e.f[i] ? "marked" : ""}`,
+      "aria-label": `Question ${i + 1}, ${e.a[i] !== NONE ? "answered" : "not answered"}${e.f[i] ? ", flagged" : ""}`,
+      onclick: () => question(i),
+    }, i + 1))),
+    el("button", {cls: "primary", onclick: async () => {
+      const msg = open ? `${open} unanswered ${open === 1 ? "question counts" : "questions count"} as wrong. Finish the exam?` : "Finish the exam and see your score?";
+      if (await ask(msg)) finish();
+    }}, "Finish exam"));
+  run();
+}
+
+function finish() {
+  const e = store.active;
+  if (!usable(e)) return;            // guards against a double tap
+  e.end = Date.now();
+  const g = grade(e);
+  e.q.forEach(id => { store.seen[id] = (store.seen[id] || 0) + 1; });
+  store.last = e;
+  store.history = [...store.history, {id: e.id, d: e.end, s: g.score, t: g.total, m: g.minutes}].slice(-50);
+  saveExam("last", store.last); save("history", store.history); saveSeen(); dropActive();
+  if (has("6.2")) tg.disableClosingConfirmation();
+  if (has("6.1")) tg.HapticFeedback.notificationOccurred(g.score >= PASS_MARK ? "success" : "warning");
+  outcome();
+}
+
+function outcome() {
+  const e = store.last, g = grade(e), pass = g.score >= PASS_MARK, wrong = g.total - g.score;
+  const mark = PASS_MARK / g.total * 100;
+  show(home,
+    el("div", {cls: "card stack"},
+      el("h1", {cls: "score num", "aria-label": `Score ${g.score} out of ${g.total}`}, g.score, el("small", {}, ` / ${g.total}`)),
+      el("p", {cls: `verdict ${pass ? "pass" : "fail"}`}, pass ? "Passed" : `Not passed yet, ${PASS_MARK - g.score} more needed`),
+      el("div", {cls: `scale ${pass ? "pass" : "fail"}`, "aria-hidden": "true"},
+        el("i", {style: `width:${g.score / g.total * 100}%`}),
+        el("span", {style: `left:${mark}%`}), el("em", {style: `left:${mark}%`}, `pass mark ${PASS_MARK}`)),
+      el("p", {cls: "hint"}, `${Math.floor(g.score * 100 / g.total)}% in ${g.minutes} min`,
+        e.end - e.start > LIMIT_MIN * 60000 ? `, over the ${LIMIT_MIN}-minute limit` : "")),
+    el("div", {cls: "card stack"}, el("h2", {}, "Score by chapter"), chapterRows(g.chapters)),
+    el("button", {cls: "primary", onclick: () => review(outcome)}, wrong ? `Review ${wrong} ${wrong === 1 ? "mistake" : "mistakes"}` : "Review answers"),
+    el("button", {cls: "second", onclick: startExam}, "New exam"));
+}
+
+/* Links look like {section, title, telegraph_url, syllabus_url}; every field may be missing. */
+function reference(q, duringExam) {
+  const r = q.reference || {};
+  const url = [r.telegraph_url, r.syllabus_url].find(u => typeof u === "string" && u.startsWith("https://"));
+  if (!url) return null;
+  // The topic name can hint at the answer, so the exam screen uses a neutral label.
+  if (duringExam) return el("button", {cls: "second", onclick: () => openLink(url)}, "Open reference");
+  const topic = [r.section, r.title].filter(Boolean).join(" ");
+  return el("button", {cls: "second", onclick: () => openLink(url)}, topic ? `Read about ${topic}` : "Read the reference");
+}
+function reviewCard(e, i) {
+  const q = bank.get(e.q[i]), picked = e.a[i];
+  return el("article", {cls: "card stack"},
+    el("p", {cls: "hint"}, `Question ${i + 1}, chapter ${q.chapter}`, picked === NONE ? ". Not answered" : ""),
+    el("h2", {style: "white-space:pre-line"}, q.question),
+    el("div", {cls: "stack", style: "gap:8px"}, [...e.p[i]].map((o, k) => {
+      const right = +o === q.answer, mine = o === picked;
+      return el("div", {cls: `ans ${right ? "right" : mine ? "wrong" : ""}`},
+        el("b", {}, LETTERS[k]),
+        el("div", {}, q.options[+o],
+          right ? el("small", {}, mine ? "✓ Your answer, correct" : "✓ Correct answer")
+            : mine ? el("small", {}, "✕ Your answer") : null));
+    })),
+    q.explanation ? el("p", {}, q.explanation) : null,
+    reference(q));
+}
+function review(back, all) {
+  const e = store.last, wrong = e.q.map((_, i) => i).filter(i => !isRight(e, i));
+  all ??= wrong.length === 0;
+  const list = all ? e.q.map((_, i) => i) : wrong;
+  show(back,
+    el("h1", {}, "Review"),
+    el("div", {cls: "seg"},
+      el("button", {"aria-pressed": String(!all), onclick: () => review(back, false)}, `Mistakes (${wrong.length})`),
+      el("button", {"aria-pressed": String(all), onclick: () => review(back, true)}, `All (${e.q.length})`)),
+    list.length ? list.map(i => reviewCard(e, i)) : el("p", {cls: "card"}, "No mistakes in this exam."),
+    el("button", {cls: "primary", onclick: () => usable(store.active) ? home() : startExam()},
+      usable(store.active) ? "Back to start" : "New exam"));
+}
+
+function results() {
+  const h = store.history, avg = h.reduce((s, x) => s + x.s, 0) / h.length;
+  const date = new Intl.DateTimeFormat(undefined, {dateStyle: "medium", timeStyle: "short"});
+  show(home,
+    el("h1", {}, "My results"),
+    el("div", {cls: "card facts"},
+      [[h.length, h.length === 1 ? "exam" : "exams"], [Math.max(...h.map(x => x.s)), "best"], [avg.toFixed(1), "average"]].map(([n, t]) =>
+        el("div", {}, el("b", {cls: "num"}, n), el("span", {cls: "hint"}, t)))),
+    el("div", {cls: "card hist"}, [...h].reverse().map(x => el("div", {cls: "row"},
+      el("div", {}, date.format(x.d), el("div", {cls: "hint"}, `${x.m} min`)),
+      el("div", {style: "text-align:right"}, el("b", {cls: "num"}, `${x.s}/${x.t}`),
+        el("div", {cls: x.s >= PASS_MARK ? "pass" : "fail"}, x.s >= PASS_MARK ? "Passed" : "Not passed"))))));
+}
+
+/* ---------- Start ---------- */
+async function boot() {
+  applyTheme();
+  try {
+    const [response] = await Promise.all([fetch("questions.json", {cache: "no-cache"}), loadStore()]);
+    if (!response.ok) throw new Error(`questions.json: ${response.status}`);
+    bank = new Map((await response.json()).map(q => [idOf(q.question), q]));
+  } catch (err) {
+    console.error(err);
+    show(null, el("h1", {}, "The questions didn't load"),
+      el("p", {}, "Check your internet connection, then try again."),
+      el("button", {cls: "primary", onclick: () => location.reload()}, "Try again"));
+    return;
+  }
+  home();
+}
+if (inTelegram) {
+  tg.ready(); tg.expand();
+  tg.onEvent("themeChanged", applyTheme);
+  if (has("6.1")) tg.BackButton.onClick(() => goBack?.());
+  if (has("7.7")) tg.disableVerticalSwipes();
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); });
+boot();
+</script>
+</body>
+</html>
