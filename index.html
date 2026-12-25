@@ -202,12 +202,18 @@ function saveSeen() {
 }
 
 /* ---------- Exam logic (same rules as the bot) ---------- */
+/* Questions with model_exam {id, number} form fixed exams: set order, options as stored,
+   and they stay out of the random exams. */
 let bank = new Map();   // question id -> question
 function idOf(text) {   // stable id, so questions.json can be reordered or extended
   let h = 2166136261;
   for (const c of text) h = Math.imul(h ^ c.codePointAt(0), 16777619);
   return (h >>> 0).toString(36);
 }
+const questionId = q => idOf((q.model_exam ? `model${q.model_exam.id}:` : "") + q.question);
+const modelIds = () => [...new Set([...bank.values()].map(q => q.model_exam?.id).filter(Boolean))].sort((a, b) => a - b);
+const modelQuestions = model => [...bank.keys()].filter(id => bank.get(id).model_exam?.id === model)
+  .sort((a, b) => bank.get(a).model_exam.number - bank.get(b).model_exam.number);
 function shuffle(list) {
   const a = [...list];
   for (let i = a.length - 1; i > 0; i--) {
@@ -218,7 +224,7 @@ function shuffle(list) {
 }
 function pickQuestions() {
   const leastSeen = ids => shuffle(ids).sort((a, b) => (store.seen[a] || 0) - (store.seen[b] || 0));
-  const all = [...bank.keys()];
+  const all = [...bank.keys()].filter(id => !bank.get(id).model_exam);
   let chosen = [];
   for (const [ch, n] of Object.entries(WEIGHTS))
     chosen.push(...leastSeen(all.filter(id => bank.get(id).chapter === +ch)).slice(0, n));
@@ -226,11 +232,12 @@ function pickQuestions() {
     chosen.push(...leastSeen(all.filter(id => !chosen.includes(id))).slice(0, EXAM_SIZE - chosen.length));
   return shuffle(chosen).sort((a, b) => bank.get(a).chapter - bank.get(b).chapter);
 }
-function newExam() {
-  const q = pickQuestions(), now = Date.now();
+function newExam(model) {
+  const q = model ? modelQuestions(model) : pickQuestions(), now = Date.now();
+  const order = id => [...bank.get(id).options.keys()];
   return {
-    id: now, start: now, q,
-    p: q.map(id => shuffle([...bank.get(id).options.keys()]).join("")),  // option order per question
+    id: now, start: now, q, ...(model && {model}),
+    p: q.map(id => (model ? order(id) : shuffle(order(id))).join("")),  // option order per question
     a: q.map(() => NONE), f: q.map(() => 0), pos: 0,
   };
 }
@@ -292,13 +299,14 @@ function home() {
         el("div", {}, el("b", {cls: "num"}, n), el("span", {cls: "hint"}, t)))),
     e
       ? el("div", {cls: "card stack"},
-          el("h2", {}, "You have an exam in progress"),
+          el("h2", {}, e.model ? `You have Model exam ${e.model} in progress` : "You have an exam in progress"),
           el("p", {cls: "hint"}, `${answered} of ${e.q.length} answered. The clock is still running.`),
           el("button", {cls: "primary", onclick: () => question(e.pos)}, "Continue exam"),
           el("button", {cls: "second", onclick: async () => {
             if (await ask("Quit this exam? It won't count in your results.")) { dropActive(); home(); }
           }}, "Quit exam"))
-      : el("button", {cls: "primary", onclick: startExam}, "Start exam"),
+      : [el("button", {cls: "primary", onclick: () => startExam()}, "Start exam"),
+         ...modelIds().map(m => el("button", {cls: "second", onclick: () => startExam(m)}, `Model exam ${m} (fixed questions)`))],
     store.history.length
       ? el("button", {cls: "second", onclick: results}, `My results (best ${best}/${EXAM_SIZE})`) : null,
     usable(store.last)
@@ -306,8 +314,8 @@ function home() {
     el("button", {cls: "second", onclick: () => openLink(SAMPLES_URL)}, "Official ISTQB sample exams"));
 }
 function dropActive() { store.active = {gone: 1}; saveExam("active", store.active); }
-function startExam() {
-  store.active = newExam();
+function startExam(model) {
+  store.active = newExam(model);
   saveExam("active", store.active);
   question(0);
 }
@@ -388,7 +396,7 @@ function finish() {
   const g = grade(e);
   e.q.forEach(id => { store.seen[id] = (store.seen[id] || 0) + 1; });
   store.last = e;
-  store.history = [...store.history, {id: e.id, d: e.end, s: g.score, t: g.total, m: g.minutes}].slice(-50);
+  store.history = [...store.history, {id: e.id, d: e.end, s: g.score, t: g.total, m: g.minutes, ...(e.model && {x: e.model})}].slice(-50);
   saveExam("last", store.last); save("history", store.history); saveSeen(); dropActive();
   if (has("6.2")) tg.disableClosingConfirmation();
   if (has("6.1")) tg.HapticFeedback.notificationOccurred(g.score >= PASS_MARK ? "success" : "warning");
@@ -409,7 +417,7 @@ function outcome() {
         e.end - e.start > LIMIT_MIN * 60000 ? `, over the ${LIMIT_MIN}-minute limit` : "")),
     el("div", {cls: "card stack"}, el("h2", {}, "Score by chapter"), chapterRows(g.chapters)),
     el("button", {cls: "primary", onclick: () => review(outcome)}, wrong ? `Review ${wrong} ${wrong === 1 ? "mistake" : "mistakes"}` : "Review answers"),
-    el("button", {cls: "second", onclick: startExam}, "New exam"));
+    el("button", {cls: "second", onclick: () => startExam()}, "New exam"));
 }
 
 /* Links look like {section, title, telegraph_url, syllabus_url}; every field may be missing. */
@@ -461,7 +469,7 @@ function results() {
       [[h.length, h.length === 1 ? "exam" : "exams"], [Math.max(...h.map(x => x.s)), "best"], [avg.toFixed(1), "average"]].map(([n, t]) =>
         el("div", {}, el("b", {cls: "num"}, n), el("span", {cls: "hint"}, t)))),
     el("div", {cls: "card hist"}, [...h].reverse().map(x => el("div", {cls: "row"},
-      el("div", {}, date.format(x.d), el("div", {cls: "hint"}, `${x.m} min`)),
+      el("div", {}, date.format(x.d), el("div", {cls: "hint"}, x.x ? `Model exam ${x.x}, ${x.m} min` : `${x.m} min`)),
       el("div", {style: "text-align:right"}, el("b", {cls: "num"}, `${x.s}/${x.t}`),
         el("div", {cls: x.s >= PASS_MARK ? "pass" : "fail"}, x.s >= PASS_MARK ? "Passed" : "Not passed"))))));
 }
@@ -472,7 +480,7 @@ async function boot() {
   try {
     const [response] = await Promise.all([fetch("questions.json", {cache: "no-cache"}), loadStore()]);
     if (!response.ok) throw new Error(`questions.json: ${response.status}`);
-    bank = new Map((await response.json()).map(q => [idOf(q.question), q]));
+    bank = new Map((await response.json()).map(q => [questionId(q), q]));
   } catch (err) {
     console.error(err);
     show(null, el("h1", {}, "The questions didn't load"),
