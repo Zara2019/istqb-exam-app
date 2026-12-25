@@ -126,6 +126,7 @@ const CHAPTERS = {
   1: "Fundamentals of Testing", 2: "Testing Throughout the SDLC", 3: "Static Testing",
   4: "Test Analysis and Design", 5: "Managing the Test Activities", 6: "Test Tools",
 };
+const SAMPLES_URL = "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0";
 const LETTERS = "ABCDEFGH", NONE = "-";
 
 /* ---------- Telegram ---------- */
@@ -301,7 +302,8 @@ function home() {
     store.history.length
       ? el("button", {cls: "second", onclick: results}, `My results (best ${best}/${EXAM_SIZE})`) : null,
     usable(store.last)
-      ? el("button", {cls: "second", onclick: () => review(home)}, "Review last exam") : null);
+      ? el("button", {cls: "second", onclick: () => review(home)}, "Review last exam") : null,
+    el("button", {cls: "second", onclick: () => openLink(SAMPLES_URL)}, "Official ISTQB sample exams"));
 }
 function dropActive() { store.active = {gone: 1}; saveExam("active", store.active); }
 function startExam() {
